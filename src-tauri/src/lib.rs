@@ -70,6 +70,21 @@ fn validate_archive(v: &Value) -> Result<(), String> {
                     }
                 }
             }
+            // Le spese e il frantoio possono essere ripartiti senza alterare i vecchi archivi.
+            if collection == "expenses" || collection == "harvests" {
+                if let Some(mode) = row.get("costAllocation") {
+                    let valid = matches!(mode.as_str(), Some("mine" | "split" | "owner"));
+                    if !valid {
+                        return Err("Modalità di ripartizione delle spese non valida".into());
+                    }
+                }
+                if let Some(percentage) = row.get("ownerCostPercent") {
+                    let pct = percentage.as_f64().ok_or("Percentuale spese proprietario non numerica")?;
+                    if !pct.is_finite() || !(0.0..=100.0).contains(&pct) {
+                        return Err("La percentuale spese proprietario deve essere tra 0 e 100".into());
+                    }
+                }
+            }
             for key in ["liters", "olivesKg", "price", "amount", "millingCost", "hectares", "trees"] {
                 if let Some(number) = row.get(key) {
                     let n = number.as_f64().ok_or_else(|| format!("{collection}.{key} non è numerico"))?;
@@ -345,6 +360,29 @@ mod tests {
         invalid["sales"] = json!([{"id":"a"},{"id":"a"}]);
         assert!(save_db(&mut conn, &invalid, 0).is_err());
         assert_eq!(read_db(&conn).unwrap().1, 0);
+    }
+    #[test]
+    fn test_expense_cost_allocation_validation() {
+        let mut archive = empty_archive();
+        archive["expenses"] = json!([{
+            "id": "c1", "amount": 140.0, "costAllocation": "split", "ownerCostPercent": 37.5
+        }]);
+        archive["harvests"] = json!([{
+            "id": "h1", "millingCost": 250.0, "costAllocation": "owner"
+        }]);
+        assert!(validate_archive(&archive).is_ok(), "ripartizione valida");
+        archive["expenses"][0]["ownerCostPercent"] = json!(101);
+        assert!(validate_archive(&archive).is_err(), "percentuale sopra 100 vietata");
+        archive["expenses"][0]["ownerCostPercent"] = json!(50);
+        archive["harvests"][0]["costAllocation"] = json!("invalid");
+        assert!(validate_archive(&archive).is_err(), "modalità non ammessa vietata");
+        archive["harvests"][0]["costAllocation"] = json!("mine");
+        archive["harvests"][0]["ownerCostPercent"] = json!(-10);
+        assert!(validate_archive(&archive).is_err(), "percentuale sotto zero vietata");
+        // I record creati con OLEA 3.0.5 non hanno campi sulla ripartizione.
+        archive["expenses"] = json!([{"id":"legacy-expense","amount":100.0}]);
+        archive["harvests"] = json!([{"id":"legacy-harvest","millingCost":50.0}]);
+        assert!(validate_archive(&archive).is_ok(), "retrocompatibilità degli archivi");
     }
     #[test]
     fn test_owner_share_validation() {

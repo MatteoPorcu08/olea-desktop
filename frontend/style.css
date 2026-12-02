@@ -102,3 +102,13 @@ table{border-spacing:0} table tbody tr{transition:background .12s}table tbody tr
 @media(max-width:1370px){.summary-strip.summary-strip-five{grid-template-columns:repeat(3,minmax(0,1fr));}}
 @media(max-width:760px){.summary-strip.summary-strip-five{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:430px){.summary-strip.summary-strip-five{grid-template-columns:1fr;}}
+
+/* OLEA 3.0.6 · Ripartizione delle spese in mezzadria */
+#cost-share-field{background:#f8faf7;border:1px solid #e4ece2;padding:15px;border-radius:12px}
+.cost-share-preview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:13px;border:1px solid #dfece0;border-radius:12px;background:#eff7ef;color:#416a4b;font-size:12px}
+.cost-share-preview>span{display:flex;flex-direction:column;gap:5px;min-width:0}
+.cost-share-preview small{color:#668470;font-size:10px;font-weight:650}
+.cost-share-preview strong{font-variant-numeric:tabular-nums;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cost-share-badge{display:inline-flex;padding:5px 8px;border-radius:7px;background:#ecf6ed;color:#26714d;font-size:10px;font-weight:750}
+.cost-share-badge.excluded{background:#f2f3ef;color:#7b887e}
+@media(max-width:650px){.cost-share-preview{grid-template-columns:1fr}}

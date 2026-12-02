@@ -1,4 +1,18 @@
-# OLEA Desktop 3.0.5 — Aggiornamenti integrati, Rust + Tauri + SQLite
+# OLEA Desktop 3.0.6 — Aggiornamenti integrati, Rust + Tauri + SQLite
+
+## Ripartizione delle spese in mezzadria
+
+Per ogni **spesa manuale** e per ogni **costo di frantoio** inserito nella raccolta, OLEA offre una scelta indipendente:
+
+- **Pago tutto io** (valore iniziale, anche per gli archivi precedenti).
+- **Spesa divisa con il proprietario**, con percentuale del proprietario personalizzabile da 0% a 100% (inizialmente 50%).
+- **Paga tutto il proprietario**, senza alcuna spesa a tuo carico.
+
+L'importo inserito è sempre quello complessivo. OLEA conserva totale, modalità di ripartizione e percentuale, ma calcola la spesa personale come **importo totale meno quota proprietario**. In **Spese**, **Dashboard**, **Bilancio e report** e grafici entra **solo la tua quota**; le spese integralmente pagate dal proprietario sono consultabili in uno storico separato senza incidere sul risultato economico. Il frantoio viene contato una sola volta e non richiede una spesa manuale duplicata.
+
+Esempio: costo di 200 €, proprietario 30%, tua quota 70% → **60 €** al proprietario e **140 €** nei tuoi costi. Per una spesa interamente pagata dal proprietario, nei tuoi costi entra **0 €**.
+
+La ripartizione dei costi è configurata **per singola spesa** e non è automaticamente legata alle percentuali dell'olio previste per l'oliveto: i due accordi possono essere diversi. Le registrazioni precedenti vengono interpretate come pagate interamente da te, per evitare modifiche retroattive impreviste. Esportazione JSON e CSV conservano la ripartizione.
 
 ## Mes’e pari (mezzadria) per oliveto
 
