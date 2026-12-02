@@ -200,6 +200,7 @@ test('moduli spesa e frantoio: divisione selezionabile e voci escluse dal bilanc
   "Paga tutto il proprietario","A tuo carico","m.manualCosts","m.millingCosts",
   "Pagate dal proprietario · non conteggiate","x.mineAmount===0",
   "updateCostSharePreview","costMode(x)"])assert.ok(js.includes(bit),'Manca: '+bit);
+ assert.ok(js.includes('expensesOfSeason().filter(e=>e.mineAmount>0)'), 'ultime registrazioni senza costi del proprietario');
  assert.ok(css.includes('.cost-share-preview'));
  assert.ok(rust.includes('test_expense_cost_allocation_validation'));
  assert.ok(rust.includes('collection == "expenses" || collection == "harvests"'));
