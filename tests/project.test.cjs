@@ -174,7 +174,7 @@ test('ripartizione spese: tua quota, proprietario, 50/50, frantoio e archivio st
   const a=fn.costParts({costAllocation:'split',ownerCostPercent:30},101.01);
   assert.equal(a.ownerAmount,30.30);
   assert.equal(a.mineAmount,70.71);
-  assert.equal(a.ownerAmount+a.mineAmount,101.01);
+  assert.ok(Math.abs(a.ownerAmount+a.mineAmount-101.01)<0.000001,'le quote sommate devono ricostruire il totale al centesimo');
   assert.equal(fn.costParts({costAllocation:'owner'},200).mineAmount,0);
   assert.equal(fn.costParts({costAllocation:'mine'},200).mineAmount,200);
   assert.equal(fn.costParts({},200).mineAmount,200,'spese storiche non cambiano');
